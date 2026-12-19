@@ -1,0 +1,65 @@
+/* ====== EDIT HERE ====== */
+const CFG={girl:"Diksha",boy:"Adi",target:"2027-02-23T00:00:00+05:30",start:63,
+photos:["p02","p03","p04","p05","p06","p07","p08","p11","p12","p16","p17"],
+caps:["One of my favourite memories.","Little moments, beautiful memories.","Some photographs hold entire stories.","Two people, countless memories.","Life is made of moments like these."],
+reasons:["Your smile fixes my worst days.","You are kind to people who can't repay it.","Your laugh is my favourite sound.","You notice small things others miss.","You make plain days feel special.","You are braver than you think.","Your humour matches my nonsense perfectly.","You care deeply, even when you hide it.","Your creativity shows in everything you touch.","You dream big and I love listening to them.","You make waiting in a queue fun.","Your hugs feel like home.","You are honest, even when it's hard.","You can turn a bad mood around in minutes.","Our silly conversations are my best ones.","You are stronger than your hardest days.","You make me want to be better.","Your little habits are my favourites.","You are loyal to the people you love.","You glow when you talk about what you love.","You make every outing an adventure.","You are easy to love, and hard to forget.","You are you, and that is the best reason."],
+letter:["Dear Diksha,\n\nHappy Birthday. I wanted to write this myself because some things are better written than said.","Thank you for being patient with me, for laughing at my jokes (and the bad ones too), and for making ordinary days feel lighter.","I love the small things about you: the way you smile, the way you care, and how you make everything feel okay.","I'll always remember the moments we've shared. [Add a favourite memory here.]","My wish for you this year is simple: be happy, be proud of yourself, and keep chasing your dreams. I'll be right beside you.","I hope we make many more memories, funny and quiet ones alike.\n\nWith all my love,\nAdi"],
+quiz:[["Who is more dramatic?",["Adi","Diksha","Both deserve an Oscar"]],["Who is always right?",["Adi","Diksha","Let's ask Google"]],["Who gets annoyed more easily?",["Adi","Diksha","Depends on the day"]],["Who takes more time to get ready?",["Adi","Diksha","We are already late"]],["Who is the bigger foodie?",["Adi","Diksha","Both"]],["How annoying is Adi?",["A little","Very much","Professionally annoying"]],["What should our next outing be?",["Coffee date","Movie date","Long drive","Food adventure"]],["Who deserves the Drama Queen Award?",["Diksha","Adi","Both"]],["What is the best birthday gift?",["Chocolates","Shopping","A surprise","All of the above"]]],
+react:["Haha, bold answer! 😂","Teddy is judging you 🧸","Written in the stars ⭐","Plot twist! 😱","Adi is taking notes 📝","Objection sustained! 👩‍⚖️"],
+wheel:["Coffee date","Favourite chocolates","Movie of your choice","Surprise gift","Favourite food","Shopping day","Handwritten letter","Mystery surprise"]};
+/* ======================== */
+const $=s=>document.querySelector(s),T=new Date(CFG.target).getTime(),preview=location.search.includes("preview"),S=JSON.parse(localStorage.getItem("dk")||"{}"),save=()=>localStorage.setItem("dk",JSON.stringify(S));
+const IDS=["count","gift","memories","quiz","love","reasons","letter","cake","wheel","final"],img=p=>`<img src="photos/${p}.jpg" alt="Diksha and Adi" loading="lazy">`;
+/* effects */
+const cv=$("#fx"),cx=cv.getContext("2d");let P=[];function rs(){cv.width=innerWidth;cv.height=innerHeight}rs();addEventListener("resize",rs);
+function burst(n=120,x=innerWidth/2,y=innerHeight/2,heart){for(let i=0;i<n;i++){const a=Math.random()*6.28,v=2+Math.random()*7;P.push({x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v-3,l:90,c:`hsl(${Math.random()*360},90%,70%)`,h:heart})}}
+function fw(){for(let i=0;i<4;i++)setTimeout(()=>burst(80,Math.random()*innerWidth,Math.random()*innerHeight/2+40,true),i*350)}
+(function loop(){cx.clearRect(0,0,cv.width,cv.height);P=P.filter(p=>p.l>0);P.forEach(p=>{p.x+=p.vx;p.y+=p.vy;p.vy+=.12;p.l--;cx.globalAlpha=p.l/90;cx.fillStyle=p.c;if(p.h){cx.font="16px serif";cx.fillText("❤",p.x,p.y)}else cx.fillRect(p.x,p.y,6,9)});requestAnimationFrame(loop)})();
+function floats(n=30,set=["❤️","💖","🦋","🌸","✨"]){for(let i=0;i<n;i++){const e=document.createElement("span");e.className="fl";e.textContent=set[i%set.length];e.style.cssText=`left:${Math.random()*100}%;font-size:${16+Math.random()*24}px;animation-duration:${6+Math.random()*7}s;animation-delay:${Math.random()*2}s`;$("#floaters").append(e);setTimeout(()=>e.remove(),14000)}}
+setInterval(()=>floats(1),1200);
+document.addEventListener("pointerdown",e=>{if(e.target.closest("button"))burst(14,e.clientX,e.clientY,true)});
+/* music */
+const A=$("#aud");let fading;function music(){A.volume=0;const go=()=>{A.currentTime=CFG.start;A.play().catch(()=>{});fade()};A.play().catch(()=>{});A.readyState>=1?go():A.addEventListener("loadedmetadata",go,{once:true});}
+function fade(){clearInterval(fading);let t=0,v=+$("#vol").value;fading=setInterval(()=>{t+=100;A.volume=Math.min(v,v*t/2000);if(t>=2000)clearInterval(fading)},100)}
+A.addEventListener("ended",()=>{A.currentTime=CFG.start;A.play()});A.addEventListener("timeupdate",()=>{if(A.duration&&A.currentTime<CFG.start-1&&!A.paused)A.currentTime=CFG.start});
+A.onplay=()=>{$("#pp").textContent="❚❚";$("#vinyl").classList.add("spin")};A.onpause=()=>{$("#pp").textContent="▶";$("#vinyl").classList.remove("spin")};
+$("#pp").onclick=()=>A.paused?(A.currentTime<CFG.start&&(A.currentTime=CFG.start),A.play()):A.pause();$("#mu").onclick=()=>{A.muted=!A.muted;$("#mu").textContent=A.muted?"🔇":"🔊"};$("#vol").oninput=e=>A.volume=e.target.value;
+/* sections */
+const H={};
+H.count=`<h1>Hey ${CFG.girl}, something special is waiting for you…</h1><div class="glass"><div class="gift" style="animation-duration:3s">🎁</div><span class="ted">🧸</span><div class="flip" id="cd"></div><p>Good things take time, and your surprise is worth the wait.</p><p>🔒 Your surprise unlocks on 23 February.</p><button id="pv">Preview mode (Adi)</button></div>`;
+H.gift=`<h1>Happy Birthday, ${CFG.girl}! ❤️</h1><div class="glass"><p>Special delivery for ${CFG.girl}, from ${CFG.boy}.</p><div class="gift" id="gb">🎁</div><br><button id="ob">Tap to Open Your Surprise 🎁</button><p id="gn" style="display:none;font-size:2rem;font-family:cursive">${CFG.girl} & ${CFG.boy}</p><button id="cb" style="display:none">Continue to our memories ›</button></div>`;
+H.memories=`<h2>Our Beautiful Memories</h2><div class="pol">${CFG.photos.map((p,i)=>`<figure style="--a:${(i%2?1:-1)*(2+i%3)}deg" data-p="${p}">${img(p)}<figcaption>${CFG.caps[i%5]}</figcaption></figure>`).join("")}</div><div id="lb"></div>`;
+H.quiz=`<h2>Our Funny Relationship Quiz</h2><div class="glass"><span class="ted">🧸</span><div class="bar"><i id="qb"></i></div><h3 id="qq"></h3><div id="qo"></div><p id="qr"></p></div>`;
+H.love=`<h2>Do You Love Me?</h2><div class="glass"><span class="ted">🧸💗</span><h3>${CFG.girl}, do you love ${CFG.boy}? 🥺❤️</h3><button id="yes">YES ❤️</button> <button id="no">NO 🙄</button><div id="ly"></div></div>`;
+H.reasons=`<h2>23 Reasons Why ${CFG.girl} Is Special</h2><p style="text-align:center" id="rc">Opened 0/23</p><div class="hg">${CFG.reasons.map((r,i)=>`<div class="hc"><div><span>${String(i+1).padStart(2,"0")}</span><span>${r}</span></div></div>`).join("")}</div>`;
+H.letter=`<h2>A Special Birthday Letter</h2><div class="glass"><p>Some things are better written than spoken.</p><div class="env" id="ev">💌</div><p>To ${CFG.girl}, from ${CFG.boy}.</p><div class="letter" id="lt"></div></div>`;
+H.cake=`<h2>Make a wish, ${CFG.girl}!</h2><div class="glass"><div class="cake"><div class="flame" id="fl">🔥🔥🔥</div>🎂</div><span class="ted">🧸</span><br><button id="bl">Blow the Candles 🎂</button><h2 id="hb"></h2></div>`;
+H.wheel=`<h2>Birthday Surprise Wheel</h2><div class="glass"><div class="nob">🔻</div><canvas id="wheel" width="300" height="300"></canvas><br><br><button id="sp">Spin ✨</button><h3 id="wr"></h3></div>`;
+H.final=`<h1>${CFG.girl} & ${CFG.boy}</h1><div class="glass">${img("p11")}<p style="margin-top:12px"><b>23 February — A beautiful day because it brought someone very special into this world.</b></p><p style="text-align:left;line-height:1.7">${CFG.girl}, thank you for being exactly you. Thank you for the laughs, the patience and the little things that mean so much. I'm lucky to have you.<br><br>Here's to more outings, more silly photos and more memories. [Edit this message.]</p><h2>Happy Birthday, ${CFG.girl}! ❤️</h2><p>With love, ${CFG.boy}.</p><button data-g="2">Relive Our Memories</button> <button data-g="6">Read Your Letter Again</button> <button data-g="1">Replay the Surprise</button></div>`;
+$("#app").innerHTML=IDS.map(i=>`<section class="sec" id="s-${i}">${H[i]}</section>`).join("");$("#dots").innerHTML=IDS.map(()=>"<i></i>").join("");
+let cur=0;function show(n,force){const locked=Date.now()<T&&!S.pv&&!preview;if(locked)n=0;if(n==0&&!locked)n=Math.max(n,1);cur=n;document.querySelectorAll(".sec").forEach((s,i)=>s.classList.toggle("on",i==n));document.querySelectorAll("#dots i").forEach((d,i)=>d.classList.toggle("on",i==n));$("#back").style.visibility=n>1?"visible":"hidden";$("#next").style.visibility=n==0||n==9||(n==1&&!S.o)?"hidden":"visible";S.i=n;save();scrollTo(0,0);if(n==9)fw()}
+$("#next").onclick=()=>show(cur+1);$("#back").onclick=()=>show(cur-1);document.querySelectorAll("[data-g]").forEach(b=>b.onclick=()=>show(+b.dataset.g));
+/* countdown */
+function tick(){const d=T-Date.now();if(d<=0&&cur==0){burst(200);fw();floats(40);S.pv=0;show(1)}const t=Math.max(0,d),v=[t/864e5|0,t/36e5%24|0,t/6e4%60|0,t/1e3%60|0],n=["Days","Hours","Minutes","Seconds"];const el=$("#cd");if(el)el.innerHTML=v.map((x,i)=>`<div><b>${String(x).padStart(2,"0")}</b><small>${n[i]}</small></div>`).join("")}setInterval(tick,1000);tick();
+$("#pv").onclick=()=>{S.pv=1;show(1)};
+/* gift */
+$("#ob").onclick=()=>{$("#gb").classList.add("open");music();burst(200);floats(40);$("#gn").style.display="block";S.o=1;save();$("#ob").style.display="none";$("#next").style.visibility="visible";$("#cb").style.display="inline-block"};$("#cb").onclick=()=>show(2);if(S.o){$("#ob").style.display="none";$("#cb").style.display="inline-block"}
+/* memories */
+document.querySelectorAll(".pol figure").forEach(f=>f.onclick=()=>{$("#lb").innerHTML=img(f.dataset.p);$("#lb").style.display="grid"});$("#lb").onclick=()=>$("#lb").style.display="none";
+/* quiz */
+let q=0;function qs(){const[Q,O]=CFG.quiz[q];$("#qq").textContent=Q;$("#qb").style.width=q/CFG.quiz.length*100+"%";$("#qr").textContent="";$("#qo").innerHTML=O.map(o=>`<button class="opt">${o}</button>`).join("");document.querySelectorAll(".opt").forEach(b=>b.onclick=()=>{$("#qr").textContent=CFG.react[Math.random()*CFG.react.length|0];burst(30);q++;setTimeout(()=>q<CFG.quiz.length?qs():($("#qq").textContent="Quiz done! You both win 🏆",$("#qo").innerHTML="",$("#qb").style.width="100%"),900)})}qs();
+/* love */
+let dodge=0;const no=$("#no");no.onclick=()=>{if(dodge<2)return;no.textContent="NO 🙄 (ok, I still love you)";yes()};function mv(){if(dodge>=2)return;dodge++;no.style.cssText=`position:fixed;left:${10+Math.random()*(innerWidth-110)}px;top:${80+Math.random()*(innerHeight-220)}px`}no.addEventListener("pointerenter",mv);no.addEventListener("touchstart",e=>{if(dodge<2){e.preventDefault();mv()}},{passive:false});
+function yes(){fw();floats(120);burst(200);$("#ly").innerHTML=`<p>Yay!! 🧸💃🧸 I love you too, ${CFG.girl}! ❤️</p>${img("p12")}`}$("#yes").onclick=yes;
+/* reasons */
+let ro=0;document.querySelectorAll(".hc").forEach(c=>c.onclick=()=>{if(!c.classList.contains("f")){c.classList.add("f");$("#rc").textContent=`Opened ${++ro}/23`;if(ro==23){fw();floats(80);$("#rc").textContent="All 23 opened! You are my favourite person 💖"}}});
+/* letter */
+let typing=0;$("#ev").onclick=()=>{if(typing)return;typing=1;$("#ev").textContent="📜";floats(30,["🌹","🌸"]);const txt=CFG.letter.join("\n\n"),L=$("#lt");let i=0;(function t(){L.textContent=txt.slice(0,i+=2);if(i<txt.length)setTimeout(t,28)})()};
+/* cake */
+$("#bl").onclick=()=>{$("#fl").textContent="💨✨";fw();burst(150);floats(40,["🎈","🎉"]);$("#hb").textContent=`Happy Birthday, ${CFG.girl}! 🔪🎂`};
+/* wheel */
+(function(){const c=$("#wheel").getContext("2d"),n=8,cl=["#ffb3d1","#e3d4ff","#ffe0b3","#d4f0ff"];CFG.wheel.forEach((w,i)=>{const a=i*6.283/n;c.beginPath();c.moveTo(150,150);c.arc(150,150,150,a,a+6.283/n);c.fillStyle=cl[i%4];c.fill();c.save();c.translate(150,150);c.rotate(a+3.14/n);c.fillStyle="#5a3550";c.font="11px Georgia";c.textAlign="right";c.fillText(w,138,4);c.restore()})})();
+let rot=0;$("#sp").onclick=()=>{const k=Math.random()*8|0;rot+=1800+(((-(k+.5)*45-90)%360)+360)%360-rot%360;$("#wheel").style.transform=`rotate(${rot}deg)`;$("#wr").textContent="";setTimeout(()=>{$("#wr").textContent="🎁 "+CFG.wheel[k];fw();burst(150)},5200)};
+/* start */
+addEventListener("load",()=>setTimeout(()=>{$("#loader").style.opacity=0;setTimeout(()=>$("#loader").remove(),800)},900));
+show(S.i||0);
